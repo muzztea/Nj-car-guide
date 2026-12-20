@@ -174,4 +174,70 @@ C(slug="ford-ecosport-2018-2022", title="Used Ford EcoSport 2018 to 2022 review:
 """,
   dealer=("Compact crossovers in Paterson", "Exoticar Auto Group carries affordable crossovers like the EcoSport. See today's inventory.", [("Browse inventory", "inv"), ("Cars under $10,000", "u10")]),
   related=["honda-cr-v-2012-2016", "jeep-wrangler-unlimited-jk"]),
+
+C(slug="suzuki-sx4-2007-2013", title="Used Suzuki SX4 2007 to 2013 review: a cheap all-wheel-drive hatchback",
+  short="Suzuki SX4 2007 to 2013", kind="suv", bg="#3f6212", mins=5,
+  desc="Is a used Suzuki SX4 a smart budget buy? AWD Crossover vs Sport sedan, the 2010 engine and CVT update, parts after Suzuki left the US, and what to inspect.",
+  lede="The SX4 is one of the few small, cheap cars you could get with all-wheel drive. It is a bargain for New Jersey winters, as long as you understand what you are buying.",
+  specs=[("Years", "2007 to 2013 (US)"), ("Body", "5-door hatchback (Crossover, SportBack), 4-door sedan"), ("Engine", "2.0L 4-cyl (150 hp from 2010)"), ("Transmission", "5-speed manual or 4-speed auto (2007 to 2009); 6-speed manual or CVT (2010 on)"), ("Drive", "FWD; AWD on the Crossover"), ("Seats", "5")],
+  good=["Affordable all-wheel drive", "Small and easy to park", "Tall, airy cabin with good visibility", "Simple, proven 2.0-liter engine"],
+  bad=["Suzuki no longer sells cars in the US", "Noisy on the highway", "Small cargo area behind the rear seat"],
+  body="""
+<h2>Which SX4 is which</h2>
+<p>The SX4 came to the US for 2007 as a five-door hatchback that Suzuki called the Crossover, with all-wheel drive standard that first year. A front-wheel-drive Sport sedan joined for 2008, and a lower, sportier SportBack hatchback arrived for 2010. If winter traction is the reason you are shopping, focus on the Crossover, since the sedan and SportBack are front-wheel drive.</p>
+<p>The AWD system lets the driver choose between front-wheel drive for better fuel economy, an automatic mode that sends power to the rear when the fronts slip, and a lock mode for deep snow at low speed. On an icy morning in North Jersey that flexibility is genuinely useful in a car this small.</p>
+<h2>2007 to 2009 vs 2010 and later</h2>
+<p>Every SX4 uses a 2.0-liter four-cylinder. For 2010 Suzuki made it more powerful (150 horsepower) and swapped the old 5-speed manual and 4-speed automatic for a 6-speed manual and a CVT automatic. The later cars feel a little livelier and are more relaxed at highway speed, so a 2010 or newer model is worth a modest premium. Earlier cars with the conventional automatic are simpler, which some owners prefer as these cars age.</p>
+<h2>The Suzuki question</h2>
+<p>American Suzuki stopped selling cars in the US after the 2013 model year, so there are no Suzuki car showrooms anymore. Routine parts such as filters, brakes, belts and suspension pieces are still easy to find, and any general mechanic can service the engine. Body panels and some trim and electronic parts can take longer to track down. Factor that into your decision, and keep the number of an independent shop that knows these cars.</p>
+<h2>What to inspect</h2>
+<ul>
+<li><b>Rust.</b> These cars are now well over a decade old and many have lived through years of salted New Jersey roads. Check the rocker panels, rear wheel arches and underside.</li>
+<li><b>AWD operation.</b> Try each mode in an empty lot. Listen for clunks or binding when turning sharply in lock mode.</li>
+<li><b>Transmission.</b> Shifts should be smooth on the automatic; on a CVT, watch for shuddering or a whining noise.</li>
+<li><b>Oil and coolant leaks</b> around the engine, and a check engine light that stays on.</li>
+<li><b>Suspension noises</b> over Paterson potholes, a common sign of worn struts or links.</li>
+<li><b>Open recalls.</b> Enter the VIN at nhtsa.gov/recalls before you buy.</li>
+</ul>
+<p>As with any older car, a pre-purchase inspection and our <a href="../guides/used-car-inspection-checklist.html">used car inspection checklist</a> are worth the time.</p>
+<h2>Who it suits</h2>
+<p>The SX4 fits a commuter or student who wants all-wheel drive on a tight budget and does not need much cargo room. If you want a bigger, more mainstream small SUV with more parts support, compare it with the <a href="../cars/honda-cr-v-2012-2016.html">Honda CR-V</a>. For a newer subcompact crossover, see our <a href="../cars/ford-ecosport-2018-2022.html">Ford EcoSport review</a>.</p>
+{dealer}
+""",
+  dealer=("Affordable AWD in Paterson", "Exoticar Auto Group carries budget-friendly used cars and can help with financing for all credit types.", [("Cars under $10,000", "u10"), ("Apply for financing", "finance")]),
+  related=["honda-cr-v-2012-2016", "ford-ecosport-2018-2022", "winter-car-care-new-jersey"]),
+
+C(slug="pontiac-solstice-2006-2009", title="Used Pontiac Solstice review: an affordable two-seat roadster",
+  short="Pontiac Solstice 2006 to 2009", kind="coupe", bg="#9c2a1a", mins=5,
+  desc="Thinking about a used Pontiac Solstice? Base 2.4L vs turbo GXP, the tiny trunk, the soft top, the 2014 ignition switch recall, parts and what to check before buying in NJ.",
+  lede="Few cars this cheap look this good with the top down. The Solstice is a weekend toy that can also commute, if you can live with its compromises.",
+  specs=[("Years", "2006 to 2009 (plus a few early 2010s)"), ("Body", "2-seat convertible; hardtop coupe for 2009"), ("Engines", "2.4L 4-cyl (base), 2.0L turbo 4-cyl (GXP, from 2007)"), ("Power", "About 177 hp base, 260 hp GXP"), ("Transmission", "5-speed manual or 5-speed automatic"), ("Drive", "Rear-wheel drive")],
+  good=["Striking design that still turns heads", "Rear-wheel drive and fun handling", "Strong turbo GXP engine", "Low purchase price for a roadster"],
+  bad=["Almost no trunk space with the top down", "Fiddly manual soft top", "Pontiac brand is gone; some parts are scarce"],
+  body="""
+<h2>A quick history</h2>
+<p>The Solstice launched for 2006 as a two-seat convertible built on GM's Kappa platform, which it shared with the Saturn Sky. The base car uses a 2.4-liter Ecotec four-cylinder. For 2007 Pontiac added the GXP with a 2.0-liter turbocharged four, raising output from about 177 to 260 horsepower. A hardtop coupe joined for 2009. GM shut down Pontiac soon after, so production ended around the 2010 model year.</p>
+<h2>Base or GXP?</h2>
+<p>The base car is the one you will see most often at budget prices. It is not fast by today's standards, but it is light, rear-wheel drive and enjoyable on back roads in Passaic and Morris counties. The GXP is genuinely quick and usually costs more. Both came with a manual or an automatic; the manual suits the car's character, while the automatic is easier in Route 4 traffic.</p>
+<h2>Living with one</h2>
+<p>Be honest about practicality. The trunk is small with the top up and nearly disappears with it down, because the folded roof takes the space. There are only two seats and little interior storage. Raising and lowering the soft top is a manual job that takes some practice. In a New Jersey winter, a rear-wheel-drive roadster on summer-style tires is a poor fit, so many owners keep a Solstice as a second car, or fit dedicated winter tires.</p>
+<h2>Recalls first</h2>
+<p>The Solstice was among the GM models included in the widely reported 2014 ignition switch recall. Before you buy any example, enter the VIN at nhtsa.gov/recalls and confirm that every open recall, including that one, has been completed.</p>
+<h2>What to inspect</h2>
+<ul>
+<li><b>The soft top.</b> Look for tears, a cloudy or cracked rear window and worn seals. Check the carpet and trunk for water stains or a musty smell.</li>
+<li><b>Drains and floors.</b> Clogged drains can let water collect inside the body; lift the floor mats.</li>
+<li><b>Rust</b> underneath, especially on cars driven through salted winters.</li>
+<li><b>Clutch and shifter feel</b> on manual cars, and smooth shifts on automatics.</li>
+<li><b>Signs of hard driving or accident repair</b>, common on sporty cars. Read the history report carefully; see <a href="../guides/how-to-read-a-vehicle-history-report.html">how to read a vehicle history report</a>.</li>
+<li><b>Tires</b> for uneven wear that could point to alignment or suspension problems.</li>
+</ul>
+<h2>Parts and running costs</h2>
+<p>Mechanical parts are shared with other GM models and are generally available, and any mechanic who knows the Ecotec engine can service it. Model-specific body panels and trim pieces are harder to find. Get an insurance quote before you buy, since two-seat convertibles can cost more to insure than a sedan.</p>
+<h2>Who it suits</h2>
+<p>Someone who wants open-top fun on a budget and has another car for snow, groceries and passengers. If you need one car that does everything, a practical compact like the <a href="../cars/honda-civic-2012-2015.html">Honda Civic</a> is the sensible choice.</p>
+{dealer}
+""",
+  dealer=("Fun cars on a budget", "Exoticar Auto Group in Paterson stocks a changing mix of affordable used cars, from commuters to weekend cars.", [("Browse inventory", "inv"), ("Find a car for me", "finder")]),
+  related=["honda-civic-2012-2015", "how-to-read-a-vehicle-history-report", "used-car-inspection-checklist"]),
 ]

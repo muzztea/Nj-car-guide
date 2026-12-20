@@ -45,6 +45,9 @@ QUEUE = [
     "how-to-spot-a-flood-damaged-car",
     "first-car-for-a-teen-driver-nj",
     "ford-ecosport-2018-2022",
+    "suzuki-sx4-2007-2013",
+    "nj-car-insurance-requirements",
+    "pontiac-solstice-2006-2009",
 ]
 TARGET_TOTAL = 150
 FIRST_SLOT = dt.date(2026, 12, 21)

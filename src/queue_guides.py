@@ -387,4 +387,51 @@ G(slug="first-car-for-a-teen-driver-nj", title="Choosing a first car for a teen 
 """,
   dealer=("Safe, affordable first cars", "Exoticar Auto Group in Paterson has reliable sedans at budget-friendly prices. We can help you find the right one.", [("Cars under $10,000", "u10"), ("Find a car for me", "finder")]),
   related=["best-used-cars-under-10000-nj", "how-much-car-can-i-afford", "used-car-inspection-checklist"]),
+
+G(slug="nj-car-insurance-requirements", title="New Jersey car insurance requirements: Basic vs Standard policy explained",
+  short="NJ car insurance requirements", icon="shield", bg="#1d3a6e", mins=6,
+  desc="What car insurance New Jersey requires, the difference between the Basic and Standard policy, PIP and the right to sue, what lenders require, and penalties for driving uninsured.",
+  lede="You cannot register or drive a car in New Jersey without insurance. Here is what the law requires and how to choose coverage that actually protects you.",
+  body="""
+<h2>Insurance comes before the keys</h2>
+<p>New Jersey requires every registered vehicle to carry auto insurance, and you need proof of coverage to register a car at the MVC. If you are buying a used car, line up a policy before you pick it up so you can drive it home legally. Most insurers can start coverage the same day once you have the VIN.</p>
+<h2>Two policy types: Basic and Standard</h2>
+<p>New Jersey is unusual in offering two kinds of auto policy. The NJ Department of Banking and Insurance (DOBI) describes them like this:</p>
+<h3>Basic Policy</h3>
+<ul>
+<li>Personal injury protection (PIP): $15,000 per person, per accident, with up to $250,000 for certain serious injuries.</li>
+<li>Property damage liability: $5,000 per accident.</li>
+<li>Bodily injury liability: not included, though $10,000 for all persons per accident is available as an option.</li>
+<li>No uninsured or underinsured motorist coverage.</li>
+</ul>
+<p>The Basic Policy is cheaper, but DOBI warns that without bodily injury liability you could be personally responsible if you injure someone, your insurer will not provide a lawyer if you are sued, and your assets and wages could be at risk. It mainly suits people with few assets and few family responsibilities.</p>
+<h3>Standard Policy</h3>
+<p>Per DOBI's current consumer guide, the lowest limits on a Standard Policy are:</p>
+<ul>
+<li>Bodily injury liability: $35,000 per person and $70,000 per accident.</li>
+<li>Property damage liability: $25,000 per accident.</li>
+<li>PIP: as low as $15,000, and up to $250,000 or more.</li>
+<li>Uninsured and underinsured motorist coverage, available up to your liability limits.</li>
+</ul>
+<p>These minimums have risen in recent years, so confirm the current numbers on DOBI's website or with your agent.</p>
+<h2>PIP and your health insurance</h2>
+<p>PIP pays medical bills for you and your passengers after a crash, no matter who caused it. On a Standard Policy you can choose a higher or lower PIP limit, and in some cases you can make your own health insurance the primary payer to lower your premium. DOBI notes that Medicare and Medicaid cannot be used that way, so check with your health plan before choosing that option.</p>
+<h2>The right to sue</h2>
+<p>New Jersey policies ask you to choose a lawsuit option. The Limited Right to Sue (also called Limitation on Lawsuit) costs less but restricts when you can sue for pain and suffering after a crash; unlimited costs more. If you leave the choice blank on your coverage selection form, the limited option applies by law. Read the definitions on your form carefully before signing.</p>
+<h2>What your lender will require</h2>
+<p>The state minimums protect other people, not your car. If you finance a car, your lender will almost always require collision and comprehensive coverage, usually with a maximum deductible, until the loan is paid off. If you owe more than the car is worth, also look at <a href="../guides/gap-insurance-explained.html">GAP insurance</a>.</p>
+<h2>Penalties for driving uninsured</h2>
+<p>Under New Jersey law, a first offense for driving without insurance can bring a fine of $300 to $1,000, community service, and a license suspension of up to a year, which a court can reduce if you show proof of insurance. Penalties are steeper for repeat offenses. It is never worth the risk.</p>
+<h2>Shopping tips</h2>
+<ul>
+<li>Get quotes on the exact car before you buy. A sports car or luxury model can cost far more to insure than a sedan.</li>
+<li>Compare the same limits and deductibles across companies.</li>
+<li>Ask about discounts for bundling, good students, safety features and defensive driving courses.</li>
+<li>Have your declarations page ready at the dealership; you will need it to register. See our <a href="../guides/after-you-buy-registration-temp-tags-nj.html">first-week checklist</a>.</li>
+</ul>
+<p>DOBI also lists a Special Policy for certain Medicaid recipients at $365 a year. It has limited coverage, so check eligibility and what it pays for on DOBI's site.</p>
+{dealer}
+""",
+  dealer=("Buying your next car?", "Exoticar Auto Group in Paterson can walk you through financing, warranty and paperwork so you drive away covered.", [("Apply for financing", "finance"), ("Browse inventory", "inv")]),
+  related=["gap-insurance-explained", "after-you-buy-registration-temp-tags-nj", "how-much-car-can-i-afford"]),
 ]
