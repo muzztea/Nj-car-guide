@@ -1,7 +1,8 @@
-"""Publish dates. A post goes live on the first build on or after its date.
+"""Publish dates. A post goes live on the first daily build on or after its date.
 
-Launch set goes out now; the rest publish every two weeks (Sundays) through 2027.
-To add a post: write it in queue.py (or guides.py / cars.py) and add its slug here.
+The launch set went out Dec 20, 2026. Queued posts publish three times a week.
+To add a post: write it in queue_guides.py or queue_cars.py, then append its slug
+to QUEUE below. See src/WRITING.md.
 """
 import datetime as dt
 
@@ -14,40 +15,53 @@ LAUNCH_SET = [
     "toyota-camry-2007-2011",
     "honda-civic-2012-2015",
 ]
-# In publishing order, one every 14 days starting Jan 3, 2027.
+# Publishing order. Each queued post takes the next Monday, Wednesday or Friday
+# slot, starting Monday Dec 21, 2026. To add a post, append its slug at the end.
+# Target: 150 posts in total by the end of 2027 (TARGET_TOTAL).
 QUEUE = [
-    "nj-used-car-lemon-law",                    # Jan 3, 2027
+    "nj-used-car-lemon-law",
+    "winter-car-care-new-jersey",
     "nissan-altima-2013-2018",
-    "tax-refund-car-buying-tips",               # tax refund season
+    "how-much-car-can-i-afford",
+    "jeep-wrangler-unlimited-jk",
+    "car-loan-terms-glossary",
+    "tax-refund-car-buying-tips",
+    "toyota-corolla-2014-2019",
     "extended-warranty-used-car-worth-it",
     "trading-in-your-car-nj",
-    "jeep-wrangler-unlimited-jk",               # spring, top-off season
-    "how-to-negotiate-used-car-price",
     "bmw-x5-f15-2014-2018",
+    "how-to-negotiate-used-car-price",
+    "first-car-no-credit-history",
+    "honda-accord-2013-2017",
     "how-to-read-a-vehicle-history-report",
-    "toyota-corolla-2014-2019",
-    "how-much-car-can-i-afford",
+    "gap-insurance-explained",
     "lincoln-mkz-2013-2016",
     "private-seller-vs-dealer-nj",
-    "honda-accord-2013-2017",
-    "gap-insurance-explained",
-    "honda-cr-v-2012-2016",
-    "first-car-no-credit-history",
-    "how-to-spot-a-flood-damaged-car",          # hurricane season
-    "bmw-3-series-f30-2012-2018",
     "nj-car-inspection-guide",
-    "ford-ecosport-2018-2022",
+    "honda-cr-v-2012-2016",
     "after-you-buy-registration-temp-tags-nj",
-    "winter-car-care-new-jersey",               # November
     "buying-a-used-hybrid",
-    "car-loan-terms-glossary",
-    "first-car-for-a-teen-driver-nj",           # Dec 19, 2027
+    "bmw-3-series-f30-2012-2018",
+    "how-to-spot-a-flood-damaged-car",
+    "first-car-for-a-teen-driver-nj",
+    "ford-ecosport-2018-2022",
 ]
-FIRST_QUEUED = dt.date(2027, 1, 3)
+TARGET_TOTAL = 150
+FIRST_SLOT = dt.date(2026, 12, 21)
+SLOT_DAYS = (0, 2, 4)  # Monday, Wednesday, Friday
+
+
+def slots(start):
+    d = start
+    while True:
+        if d.weekday() in SLOT_DAYS:
+            yield d
+        d += dt.timedelta(days=1)
+
 
 DATES = {s: LAUNCH for s in LAUNCH_SET}
-for i, s in enumerate(QUEUE):
-    DATES[s] = FIRST_QUEUED + dt.timedelta(days=14 * i)
+for s, d in zip(QUEUE, slots(FIRST_SLOT)):
+    DATES[s] = d
 
 
 def extra_posts():
