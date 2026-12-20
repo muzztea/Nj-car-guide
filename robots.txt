@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /src/
 
-Sitemap: https://muzztea.github.io/nj-car-guide/sitemap.xml
+Sitemap: https://muzztea.github.io/Nj-car-guide/sitemap.xml

@@ -12,7 +12,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
 
-from layout import page, dealer_box, crumbs, crumbs_ld, esc, D, BASE, SITE, ADDRESS, PHONE
+from layout import page, dealer_box, crumbs, crumbs_ld, esc, D, BASE, REPO, SITE, ADDRESS, PHONE
 from art import card_art, icon_art, hero_scene
 from guides import GUIDES
 from cars import CARS
@@ -229,8 +229,8 @@ def static_pages():
 <p>If a guide helped and you're ready to look at cars, <a href="{D['inv']}">see our current inventory</a>, <a href="{D['finance']}">apply for financing online</a> or <a href="{D['contact']}">get in touch</a>. You can reach the dealership at {PHONE}.</p>
 </article><aside class="side"><div class="box"><h2>Exoticar Auto Group</h2><p>{ADDRESS}<br>{PHONE}</p><a class="rel" href="{D['directions']}">Driving directions</a><a class="rel" href="{D['contact']}">Contact</a></div></aside></div>"""
     write("about.html", page("about.html", f"About {SITE}", f"{SITE} is a used car buying resource for New Jersey drivers, published by Exoticar Auto Group in Paterson, NJ.", about, root=""))
-    nf = f'<section class="pagehead"><div class="wrap"><h1>That page took a wrong turn.</h1><p>It may have moved. Try the <a href="/nj-car-guide/guides/" style="color:#fff">guides</a> or the <a href="/nj-car-guide/" style="color:#fff">home page</a>.</p></div></section>'
-    write("404.html", page("404.html", f"Page not found | {SITE}", "Page not found.", nf, root="/nj-car-guide/"))
+    nf = f'<section class="pagehead"><div class="wrap"><h1>That page took a wrong turn.</h1><p>It may have moved. Try the <a href="/{REPO}/guides/" style="color:#fff">guides</a> or the <a href="/{REPO}/" style="color:#fff">home page</a>.</p></div></section>'
+    write("404.html", page("404.html", f"Page not found | {SITE}", "Page not found.", nf, root=f"/{REPO}/"))
 
 
 def sitemap():

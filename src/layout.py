@@ -1,8 +1,11 @@
 """Shared page layout for NJ Car Guide."""
-import html, json
+import html, json, os
 
 SITE = "NJ Car Guide"
-BASE = "https://muzztea.github.io/nj-car-guide/"
+# GitHub Pages URL paths are case-sensitive and follow the repository name,
+# so the workflow passes the real name in SITE_REPO.
+REPO = os.environ.get("SITE_REPO") or "Nj-car-guide"
+BASE = f"https://muzztea.github.io/{REPO}/"
 DEALER = "https://www.exoticarag.com"
 D = {
     "home": DEALER + "/",

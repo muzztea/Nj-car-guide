@@ -2,7 +2,7 @@
 
 Used car buying guides and model reviews for New Jersey drivers, published by Exoticar Auto Group (exoticarag.com).
 
-Live site: https://muzztea.github.io/nj-car-guide/
+Live site: https://muzztea.github.io/Nj-car-guide/
 
 ## How it works
 
