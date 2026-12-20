@@ -245,6 +245,19 @@ def sitemap():
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}sitemap.xml\n")
 
 
+def feed():
+    from email.utils import format_datetime
+    items = sorted(LIVE.values(), key=lambda p: p["date"], reverse=True)[:20]
+    stamp = lambda d: format_datetime(dt.datetime(d.year, d.month, d.day, 9, tzinfo=ZoneInfo("America/New_York")))
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
+           f"<title>{SITE}</title><link>{BASE}</link><description>Used car buying guides and reviews for New Jersey drivers.</description><language>en-us</language>"]
+    for p in items:
+        url = f"{BASE}{p['section']}/{p['slug']}.html"
+        out.append(f"<item><title>{esc(p['title'])}</title><link>{url}</link><guid>{url}</guid><pubDate>{stamp(p['date'])}</pubDate><description>{esc(p['desc'])}</description></item>")
+    out.append("</channel></rss>")
+    write("feed.xml", "\n".join(out) + "\n")
+
+
 def main():
     for d in ("guides", "cars", "tools"):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
@@ -255,6 +268,7 @@ def main():
     list_page("cars", "Used car reviews", "Honest reviews of popular used cars: what to look for, what goes wrong and who each one suits.", live_cars)
     static_pages()
     sitemap()
+    feed()
     queued = sorted((p for p in ALL.values() if p["slug"] not in LIVE), key=lambda p: p["date"])
     print(f"Built {len(LIVE)} posts for {today}. {len(queued)} queued; next: " + (f"{queued[0]['slug']} on {queued[0]['date']}" if queued else "none"))
 

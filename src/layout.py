@@ -56,6 +56,7 @@ def page(path, title, desc, body, *, root, jsonld=None, og_type="website", wide=
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{SITE}">
 <meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="{SITE}" href="{root}feed.xml">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{root}style.css">
