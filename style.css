@@ -177,3 +177,9 @@ p{margin:0 0 1em}
 .pagehead{background:var(--asphalt);color:#fff;padding:clamp(36px,5vw,64px) 0}
 .pagehead h1{color:#fff}
 .pagehead p{color:#d8d4ce;max-width:60ch;font-size:19px;margin:0}
+
+/* real photos */
+img.photo{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;display:block;background:#2a2e35}
+.feature img.photo{border-radius:18px}
+.art-hero .pic img.photo{border-radius:16px 16px 0 0}
+.photo-note{font-size:15px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}

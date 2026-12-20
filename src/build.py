@@ -17,6 +17,7 @@ from art import card_art, icon_art, hero_scene
 from guides import GUIDES
 from cars import CARS
 import schedule
+from photos import PHOTOS
 
 today = dt.datetime.now(ZoneInfo("America/New_York")).date()
 if "--date" in sys.argv:
@@ -38,7 +39,11 @@ def href(p, root):
     return f"{root}{p['section']}/{p['slug']}.html"
 
 
-def art(p):
+def art(p, root="../"):
+    ph = PHOTOS.get(p["slug"])
+    if ph:
+        return (f'<img class="photo" src="{root}assets/photos/{ph[0]}" alt="{esc(ph[1])} photographed at Exoticar Auto Group in Paterson, NJ" '
+                f'width="800" height="480" loading="lazy" decoding="async">')
     if p["section"] == "cars":
         return card_art(p["kind"], p["bg"])
     return icon_art(p["icon"], p["bg"])
@@ -49,7 +54,7 @@ def nice_date(d):
 
 
 def card(p, root):
-    return (f'<a class="card" href="{href(p, root)}">{art(p)}<div class="txt">'
+    return (f'<a class="card" href="{href(p, root)}">{art(p, root)}<div class="txt">'
             f'<h3>{esc(p["short"])}</h3><p>{esc(p["desc"][:150].rsplit(" ", 1)[0])}…</p>'
             f'<span class="meta">{p["mins"]} min read</span></div></a>')
 
@@ -82,6 +87,10 @@ def article_page(p):
     path = f"{p['section']}/{p['slug']}.html"
     items = [(sec_label, f"{p['section']}/"), (p["short"], None)]
     body = fill_links(p["body"], p, root)
+    ph = PHOTOS.get(p["slug"])
+    if ph:
+        body = (f'<p class="photo-note">Photo: a {esc(ph[1])} at <a href="{D["home"]}">Exoticar Auto Group</a> in Paterson. '
+                f'Inventory changes often, so <a href="{D["inv"]}">see what is on the lot today</a>.</p>') + body
     related = [ALL[s] for s in p.get("related", []) if s in LIVE]
     more = [q for q in (live_guides + live_cars) if q["slug"] != p["slug"] and q not in related]
     related = (related + more)[:4]
@@ -131,7 +140,7 @@ def index_page():
 
 <section class="band">
   <div class="wrap feature">
-    <a href="{href(lead, root)}" aria-label="{esc(lead['short'])}">{art(lead)}</a>
+    <a href="{href(lead, root)}" aria-label="{esc(lead['short'])}">{art(lead, root)}</a>
     <div>
       <p class="note" style="font-weight:700;color:var(--redink);margin-bottom:6px">Newest</p>
       <h2><a href="{href(lead, root)}" style="color:inherit;text-decoration:none">{esc(lead['title'])}</a></h2>

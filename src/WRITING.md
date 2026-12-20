@@ -34,6 +34,16 @@ every post must be worth reading on its own.
   contact, directions). Links to posts not yet live render as plain text until they are.
 - Do not repeat a topic that already exists; check every slug and title first.
 
+## Photos
+
+Marawan (the owner) wants photos of cars from the dealer's own site used from time to
+time. For a car review, check https://www.exoticarag.com/cars-for-sale-in-Paterson-NJ/used_cars
+for a listing of that model; listing photos are on images.autofunds.net and the `alt` text
+names the car. Download one main photo, re-save it as JPEG (quality ~82) to
+`assets/photos/<slug>.jpg`, and add `"<slug>": ("<slug>.jpg", "<year> <make> <model>")` to
+`src/photos.py`. Use only that dealer's own photos, never stock or other sites' images.
+Captions must not claim the car is still for sale.
+
 ## Before you push
 
 1. `python3 src/check.py` must pass (no broken links, every queued slug written).
