@@ -1,0 +1,54 @@
+<section class="pagehead"><div class="wrap">{crumbs}<h1>NJ out-the-door price calculator</h1><p>Type in the price of the car. We add New Jersey's 6.625% sales tax, MVC title and registration fees and the dealer's doc fee, then estimate a monthly payment.</p></div></section>
+<div class="wrap" style="padding-top:36px;padding-bottom:56px">
+<form class="calc" id="calc" novalidate>
+  <div>
+    <div class="field"><label for="price">Vehicle price ($)</label><input id="price" type="number" inputmode="decimal" min="0" step="1" value="8000"></div>
+    <div class="field"><label for="doc">Dealer doc fee ($)</label><input id="doc" type="number" inputmode="decimal" min="0" step="1" value="400"><small>Not capped by NJ law. Ask the dealer for theirs.</small></div>
+    <div class="field"><label for="trade">Trade-in value ($)</label><input id="trade" type="number" inputmode="decimal" min="0" step="1" value="0"><small>NJ taxes only the price minus your trade-in.</small></div>
+    <div class="field"><label for="weight">Vehicle weight</label><select id="weight"><option value="46.5">Under 3,500 lb (most compact and midsize cars)</option><option value="71.5">Over 3,500 lb (most SUVs, trucks, big sedans)</option></select></div>
+    <label class="check"><input id="loan" type="checkbox" checked> I'm financing (title fee $85 instead of $60)</label>
+    <div class="field" style="margin-top:12px"><label for="down">Down payment ($)</label><input id="down" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
+    <div class="field"><label for="apr">Interest rate (APR %)</label><input id="apr" type="number" inputmode="decimal" min="0" step="0.1" value="12"><small>Rates vary a lot with credit. See our <a href="../guides/bad-credit-car-loans-nj.html">bad credit loan guide</a>.</small></div>
+    <div class="field"><label for="term">Loan length</label><select id="term"><option>24</option><option>36</option><option selected>48</option><option>60</option><option>72</option></select></div>
+  </div>
+  <div>
+    <div class="result" aria-live="polite">
+      <div>Estimated out-the-door price</div>
+      <div class="total" id="total">$0</div>
+      <div class="rows" id="rows"></div>
+      <div class="monthly" id="monthly"></div>
+    </div>
+    <p class="note" style="margin-top:12px">An estimate using NJ MVC and Division of Taxation figures as of December 2026. It assumes the doc fee is taxable and leaves out plates and insurance. Your bill of sale is the final word.</p>
+  </div>
+</form>
+<div class="prose" style="max-width:70ch">
+<h2>How the numbers work</h2>
+<p>New Jersey charges 6.625% sales tax on the vehicle price plus taxable dealer fees, minus any trade-in. The MVC charges $60 to transfer a title, or $85 when there's a loan on the car. Registration for a used passenger car is $46.50 under 3,500 lb or $71.50 over. For the full breakdown, read our guide to <a href="../guides/nj-car-sales-tax-title-registration-fees.html">NJ car sales tax, title and registration fees</a>.</p>
+</div>
+{dealer}
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const usd = n => n.toLocaleString("en-US", {style: "currency", currency: "USD", maximumFractionDigits: n >= 1000 ? 0 : 2});
+function calc() {
+  const price = num("price"), doc = num("doc"), trade = num("trade");
+  const reg = parseFloat($("weight").value), title = $("loan").checked ? 85 : 60;
+  const tax = Math.max(0, price + doc - trade) * 0.06625;
+  const total = price + doc + tax + title + reg;
+  const lines = [["Vehicle price", price], ["Sales tax (6.625%)", tax], ["Dealer doc fee", doc], ["MVC title", title], ["MVC registration", reg]];
+  $("total").textContent = usd(total);
+  $("rows").innerHTML = lines.map(([k, v]) => `<div class="row"><span>${k}</span><b>${usd(v)}</b><span class="barw"><i style="width:${total ? (v / total * 100).toFixed(1) : 0}%"></i></span></div>`).join("");
+  const due = total - trade;
+  if (!$("loan").checked) { $("monthly").innerHTML = `Due at signing after trade-in: <b>${usd(Math.max(0, due))}</b>`; return; }
+  const principal = Math.max(0, due - num("down")), n = parseInt($("term").value, 10), r = num("apr") / 1200;
+  const pay = r ? principal * r / (1 - (1 + r) ** -n) : principal / n;
+  $("monthly").innerHTML = `Estimated payment: <b>${usd(pay)}/mo</b> for ${n} months<br><span style="opacity:.8">Amount financed ${usd(principal)} · total interest ${usd(pay * n - principal)}</span>`;
+}
+$("calc").addEventListener("input", calc);
+$("calc").addEventListener("change", calc);
+$("calc").addEventListener("submit", e => e.preventDefault());
+calc();
+}
+</script>

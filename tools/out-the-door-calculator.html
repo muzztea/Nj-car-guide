@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJ out-the-door car price calculator (tax, title, registration) | NJ Car Guide</title>
+<meta name="description" content="Free New Jersey car price calculator: add 6.625% sales tax, MVC title and registration fees, dealer doc fee and trade-in, and estimate your monthly payment.">
+<link rel="canonical" href="https://muzztea.github.io/nj-car-guide/tools/out-the-door-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NJ out-the-door car price calculator (tax, title, registration) | NJ Car Guide">
+<meta property="og:description" content="Free New Jersey car price calculator: add 6.625% sales tax, MVC title and registration fees, dealer doc fee and trade-in, and estimate your monthly payment.">
+<meta property="og:url" content="https://muzztea.github.io/nj-car-guide/tools/out-the-door-calculator.html">
+<meta property="og:site_name" content="NJ Car Guide">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NJ out-the-door car price calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": "https://muzztea.github.io/nj-car-guide/tools/out-the-door-calculator.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://muzztea.github.io/nj-car-guide/"}, {"@type": "ListItem", "position": 2, "name": "Out-the-door calculator", "item": "https://muzztea.github.io/nj-car-guide/tools/out-the-door-calculator.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="../index.html" aria-label="NJ Car Guide home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e3311d"/><path d="M7 25.5c0-2 1.4-3.3 3.4-3.7l4.2-.8 3.6-4.2c.8-.9 1.9-1.4 3.1-1.4h4.5c1.3 0 2.5.6 3.3 1.7l2.6 3.6 1.6.4c1.4.4 2.3 1.6 2.3 3v1.9c0 .8-.6 1.5-1.4 1.5H8.4c-.8 0-1.4-.6-1.4-1.4z" fill="#fff"/><circle cx="13.5" cy="27.5" r="3.3" fill="#121417" stroke="#fff" stroke-width="1.6"/><circle cx="27.5" cy="27.5" r="3.3" fill="#121417" stroke="#fff" stroke-width="1.6"/></svg><span>NJ <b>Car</b> Guide</span></a>
+    <nav class="nav" aria-label="Main"><a href="../guides/">Guides</a><a href="../cars/">Car reviews</a><a href="../tools/out-the-door-calculator.html">Price calculator</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><span aria-current="page">Out-the-door calculator</span></nav><h1>NJ out-the-door price calculator</h1><p>Type in the price of the car. We add New Jersey's 6.625% sales tax, MVC title and registration fees and the dealer's doc fee, then estimate a monthly payment.</p></div></section>
+<div class="wrap" style="padding-top:36px;padding-bottom:56px">
+<form class="calc" id="calc" novalidate>
+  <div>
+    <div class="field"><label for="price">Vehicle price ($)</label><input id="price" type="number" inputmode="decimal" min="0" step="1" value="8000"></div>
+    <div class="field"><label for="doc">Dealer doc fee ($)</label><input id="doc" type="number" inputmode="decimal" min="0" step="1" value="400"><small>Not capped by NJ law. Ask the dealer for theirs.</small></div>
+    <div class="field"><label for="trade">Trade-in value ($)</label><input id="trade" type="number" inputmode="decimal" min="0" step="1" value="0"><small>NJ taxes only the price minus your trade-in.</small></div>
+    <div class="field"><label for="weight">Vehicle weight</label><select id="weight"><option value="46.5">Under 3,500 lb (most compact and midsize cars)</option><option value="71.5">Over 3,500 lb (most SUVs, trucks, big sedans)</option></select></div>
+    <label class="check"><input id="loan" type="checkbox" checked> I'm financing (title fee $85 instead of $60)</label>
+    <div class="field" style="margin-top:12px"><label for="down">Down payment ($)</label><input id="down" type="number" inputmode="decimal" min="0" step="1" value="1500"></div>
+    <div class="field"><label for="apr">Interest rate (APR %)</label><input id="apr" type="number" inputmode="decimal" min="0" step="0.1" value="12"><small>Rates vary a lot with credit. See our <a href="../guides/bad-credit-car-loans-nj.html">bad credit loan guide</a>.</small></div>
+    <div class="field"><label for="term">Loan length</label><select id="term"><option>24</option><option>36</option><option selected>48</option><option>60</option><option>72</option></select></div>
+  </div>
+  <div>
+    <div class="result" aria-live="polite">
+      <div>Estimated out-the-door price</div>
+      <div class="total" id="total">$0</div>
+      <div class="rows" id="rows"></div>
+      <div class="monthly" id="monthly"></div>
+    </div>
+    <p class="note" style="margin-top:12px">An estimate using NJ MVC and Division of Taxation figures as of December 2026. It assumes the doc fee is taxable and leaves out plates and insurance. Your bill of sale is the final word.</p>
+  </div>
+</form>
+<div class="prose" style="max-width:70ch">
+<h2>How the numbers work</h2>
+<p>New Jersey charges 6.625% sales tax on the vehicle price plus taxable dealer fees, minus any trade-in. The MVC charges $60 to transfer a title, or $85 when there's a loan on the car. Registration for a used passenger car is $46.50 under 3,500 lb or $71.50 over. For the full breakdown, read our guide to <a href="../guides/nj-car-sales-tax-title-registration-fees.html">NJ car sales tax, title and registration fees</a>.</p>
+</div>
+<aside class="dealer">
+  <div>
+    <p class="kicker">Shopping in North Jersey?</p>
+    <h2>Found a car you like?</h2>
+    <p>Exoticar Auto Group in Paterson will give you an itemized out-the-door price on any car in stock, and can pre-approve you online.</p>
+    <div class="btns"><a class="btn" href="https://www.exoticarag.com/cars-for-sale-in-Paterson-NJ/used_cars">See cars for sale</a><a class="btn ghost" href="https://www.exoticarag.com/Dealer-Websites/Exoticar-Auto-Group-NJ/finance.aspx?IsGeneric=0&">Get pre-approved</a></div>
+  </div>
+  <p class="dealer-addr"><b>Exoticar Auto Group</b><br>82-80 8 Essex St., Paterson, NJ 07501<br>(718) 790-7476</p>
+</aside>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const usd = n => n.toLocaleString("en-US", {style: "currency", currency: "USD", maximumFractionDigits: n >= 1000 ? 0 : 2});
+function calc() {
+  const price = num("price"), doc = num("doc"), trade = num("trade");
+  const reg = parseFloat($("weight").value), title = $("loan").checked ? 85 : 60;
+  const tax = Math.max(0, price + doc - trade) * 0.06625;
+  const total = price + doc + tax + title + reg;
+  const lines = [["Vehicle price", price], ["Sales tax (6.625%)", tax], ["Dealer doc fee", doc], ["MVC title", title], ["MVC registration", reg]];
+  $("total").textContent = usd(total);
+  $("rows").innerHTML = lines.map(([k, v]) => `<div class="row"><span>${k}</span><b>${usd(v)}</b><span class="barw"><i style="width:${total ? (v / total * 100).toFixed(1) : 0}%"></i></span></div>`).join("");
+  const due = total - trade;
+  if (!$("loan").checked) { $("monthly").innerHTML = `Due at signing after trade-in: <b>${usd(Math.max(0, due))}</b>`; return; }
+  const principal = Math.max(0, due - num("down")), n = parseInt($("term").value, 10), r = num("apr") / 1200;
+  const pay = r ? principal * r / (1 - (1 + r) ** -n) : principal / n;
+  $("monthly").innerHTML = `Estimated payment: <b>${usd(pay)}/mo</b> for ${n} months<br><span style="opacity:.8">Amount financed ${usd(principal)} · total interest ${usd(pay * n - principal)}</span>`;
+}
+$("calc").addEventListener("input", calc);
+$("calc").addEventListener("change", calc);
+$("calc").addEventListener("submit", e => e.preventDefault());
+calc();
+}
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <a class="logo" href="../index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e3311d"/><path d="M7 25.5c0-2 1.4-3.3 3.4-3.7l4.2-.8 3.6-4.2c.8-.9 1.9-1.4 3.1-1.4h4.5c1.3 0 2.5.6 3.3 1.7l2.6 3.6 1.6.4c1.4.4 2.3 1.6 2.3 3v1.9c0 .8-.6 1.5-1.4 1.5H8.4c-.8 0-1.4-.6-1.4-1.4z" fill="#fff"/><circle cx="13.5" cy="27.5" r="3.3" fill="#121417" stroke="#fff" stroke-width="1.6"/><circle cx="27.5" cy="27.5" r="3.3" fill="#121417" stroke="#fff" stroke-width="1.6"/></svg><span>NJ <b>Car</b> Guide</span></a>
+      <p>Plain-English car buying guides and model reviews for New Jersey drivers. Published by <a href="https://www.exoticarag.com/">Exoticar Auto Group</a>, a used car dealer in Paterson, NJ.</p>
+    </div>
+    <div>
+      <h2>Guides</h2>
+      <a href="../guides/bad-credit-car-loans-nj.html">Bad credit car loans in NJ</a>
+      <a href="../guides/nj-car-sales-tax-title-registration-fees.html">NJ taxes and MVC fees</a>
+      <a href="../guides/used-car-inspection-checklist.html">Used car inspection checklist</a>
+      <a href="../guides/nj-used-car-lemon-law.html">NJ used car lemon law</a>
+      <a href="../tools/out-the-door-calculator.html">Out-the-door price calculator</a>
+    </div>
+    <div>
+      <h2>Shop used cars in Paterson</h2>
+      <a href="https://www.exoticarag.com/cars-for-sale-in-Paterson-NJ/used_cars">Exoticar Auto Group inventory</a>
+      <a href="https://www.exoticarag.com/search-cars/cheap-cars-under-10000-dollars-Paterson-NJ">Used cars under $10,000</a>
+      <a href="https://www.exoticarag.com/Dealer-Websites/Exoticar-Auto-Group-NJ/finance.aspx?IsGeneric=0&">Apply for financing</a>
+      <a href="https://www.exoticarag.com/used-car-warranty-service-contracts-Paterson-NJ">Used car warranties</a>
+      <p class="addr">82-80 8 Essex St., Paterson, NJ 07501<br>(718) 790-7476</p>
+    </div>
+  </div>
+  <div class="wrap legal">Information is general and can change. Always confirm fees, laws and vehicle history before you buy.</div>
+</footer>
+</body>
+</html>
