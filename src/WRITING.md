@@ -1,7 +1,7 @@
 # Writing new posts for NJ Car Guide
 
 The site is a free resource for people buying used cars in New Jersey, published by
-Exoticar Auto Group (exoticarag.com, 82-80 8 Essex St., Paterson, NJ 07501). Its job is
+Exoticar Auto Group (exoticarag.com, 82-88 Essex St., Paterson, NJ 07501). Its job is
 to earn search traffic with genuinely useful articles and send readers to the dealer's
 site through natural links. Thin, repetitive or keyword-stuffed posts hurt rankings, so
 every post must be worth reading on its own.
