@@ -12,7 +12,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
 
-from layout import page, dealer_box, crumbs, crumbs_ld, esc, D, BASE, REPO, SITE, ADDRESS, PHONE
+from layout import page, dealer_box, crumbs, crumbs_ld, esc, D, BASE, REPO, SITE, ADDRESS, PHONE, INDEXNOW_KEY
 from art import card_art, icon_art, hero_scene
 from guides import GUIDES
 from cars import CARS
@@ -32,6 +32,16 @@ for slug, p in ALL.items():
         raise SystemExit(f"No publish date for {slug} in schedule.py")
 LIVE = {s: p for s, p in ALL.items() if p["date"] <= today}
 live_guides = sorted((p for p in LIVE.values() if p["section"] == "guides"), key=lambda p: p["date"], reverse=True)
+PUBLISHER = {"@type": "Organization", "name": SITE, "url": BASE,
+             "logo": {"@type": "ImageObject", "url": BASE + "assets/logo.png", "width": 512, "height": 512}}
+
+
+def title(t):
+    """Add the site name to a title unless that pushes it past what Google shows."""
+    full = f"{t} | {SITE}"
+    return full if len(full) <= 65 else t
+
+
 live_cars = sorted((p for p in LIVE.values() if p["section"] == "cars"), key=lambda p: p["date"], reverse=True)
 
 
@@ -104,8 +114,8 @@ def article_page(p):
         body = f'<div class="verdict"><div class="good"><h3>What we like</h3><ul>{good}</ul></div><div class="bad"><h3>Watch out for</h3><ul>{bad}</ul></div></div>' + body
     side += (f'<div class="sticky"><div class="box"><h2>Keep reading</h2>{rel_html}</div>'
              f'<div class="box" style="margin-top:22px"><h2>Shop in Paterson</h2>'
-             f'<a class="rel" href="{D["inv"]}">Used cars for sale</a><a class="rel" href="{D["u10"]}">Cars under $10,000</a>'
-             f'<a class="rel" href="{D["finance"]}">Get pre-approved</a><a class="rel" href="{D["finder"]}">Ask us to find a car</a></div></div>')
+             f'<a class="rel" rel="nofollow" href="{D["inv"]}">Used cars for sale</a><a class="rel" rel="nofollow" href="{D["u10"]}">Cars under $10,000</a>'
+             f'<a class="rel" rel="nofollow" href="{D["finance"]}">Get pre-approved</a><a class="rel" rel="nofollow" href="{D["finder"]}">Ask us to find a car</a></div></div>')
     hero = f"""<section class="art-hero"><div class="wrap">
 <div>{crumbs(root, items)}<h1>{esc(p['title'])}</h1><p class="lede">{esc(p['lede'])}</p>
 <p class="by">By the {SITE} team · {nice_date(p['date'])} · {p['mins']} min read</p></div>
@@ -113,11 +123,13 @@ def article_page(p):
     content = f'{hero}<div class="wrap article"><article class="prose">{body}</article><aside class="side">{side}</aside></div>'
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
            "datePublished": p["date"].isoformat(), "dateModified": p["date"].isoformat(),
-           "author": {"@type": "Organization", "name": SITE, "url": BASE},
-           "publisher": {"@type": "Organization", "name": SITE, "url": BASE},
+           "author": {"@type": "Organization", "name": SITE, "url": BASE + "about.html"},
+           "publisher": PUBLISHER, "inLanguage": "en-US",
+           "image": BASE + (f"assets/photos/{ph[0]}" if ph else "assets/share.png"),
            "mainEntityOfPage": BASE + path},
           crumbs_ld([(sec_label, f"{p['section']}/"), (p["short"], path)])]
-    write(path, page(path, f"{p['title']} | {SITE}", p["desc"], content, root=root, jsonld=ld, og_type="article"))
+    write(path, page(path, title(p['title']), p["desc"], content, root=root, jsonld=ld, og_type="article",
+                     image=(BASE + f"assets/photos/{ph[0]}") if ph else None))
 
 
 def index_page():
@@ -184,9 +196,10 @@ def index_page():
   <div class="wrap">{dealer_box("Ready to look at cars?", "Our guides are published by Exoticar Auto Group, a used car dealer in Paterson with financing for every credit situation. Browse what's on the lot today.", [("See cars for sale", D["inv"]), ("Cars under $10,000", D["u10"]), ("Get pre-approved", D["finance"])])}</div>
 </section>
 """
-    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE},
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "en-US", "publisher": PUBLISHER},
+          {"@context": "https://schema.org", **PUBLISHER},
           {"@context": "https://schema.org", "@type": "AutoDealer", "name": "Exoticar Auto Group", "url": D["home"],
-           "telephone": PHONE, "address": {"@type": "PostalAddress", "streetAddress": "82-80 8 Essex St.",
+           "telephone": PHONE, "address": {"@type": "PostalAddress", "streetAddress": "82-88 Essex St.",
                                            "addressLocality": "Paterson", "addressRegion": "NJ", "postalCode": "07501", "addressCountry": "US"}}]
     write("index.html", page("index.html", f"{SITE}: Used car buying guides and reviews for New Jersey",
                              "Plain-English used car buying guides, model reviews, NJ tax and fee explainers and a free out-the-door price calculator for drivers in Paterson and North Jersey.",
@@ -200,7 +213,7 @@ def list_page(section, label, intro, items):
     body = (f'<section class="pagehead"><div class="wrap">{crumbs(root, [(label, None)])}<h1>{esc(label)}</h1><p>{esc(intro)}</p></div></section>'
             f'<section class="band soft"><div class="wrap"><div class="grid">{cards}</div></div></section>'
             f'<section class="band"><div class="wrap">{dealer_box("Shopping for a used car in North Jersey?", "Exoticar Auto Group in Paterson has affordable used cars and financing for all credit levels.", [("See cars for sale", D["inv"]), ("Get pre-approved", D["finance"])])}</div></section>')
-    write(path, page(path, f"{label} | {SITE}", intro, body, root=root, jsonld=crumbs_ld([(label, f"{section}/")])))
+    write(path, page(path, title(label), intro, body, root=root, jsonld=crumbs_ld([(label, f"{section}/")])))
 
 
 def static_pages():
@@ -209,6 +222,19 @@ def static_pages():
     from layout import logo_svg
     write("favicon.svg", logo_svg().replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
     write(".nojekyll", "")
+    write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
+    privacy = f"""<section class="pagehead"><div class="wrap">{crumbs('', [('Privacy', None)])}<h1>Privacy policy</h1><p>What this site collects, and what it doesn't.</p></div></section>
+<div class="wrap article"><article class="prose">
+<h2>The short version</h2><p>We don't ask for your name, email or phone number, there are no sign-up forms on this site, and we don't sell or share personal information.</p>
+<h2>What gets collected</h2><ul><li><b>Hosting.</b> This site is hosted on GitHub Pages. Like any web host, GitHub may log basic technical data such as IP addresses to keep the service secure.</li>
+<li><b>Fonts.</b> Pages load fonts from Google Fonts, which receives your IP address and browser details.</li>
+<li><b>Tools.</b> The price calculator runs entirely in your browser. Nothing you type is sent anywhere.</li></ul>
+<h2>Advertising and analytics</h2><p>We may add privacy-respecting analytics or ads (such as Google AdSense) in the future to cover costs. If we do, third parties may use cookies to show ads based on your visits to this and other sites, and this page will be updated to say so. You can opt out of personalized Google ads at <a href="https://adssettings.google.com/" rel="nofollow">Google Ads Settings</a>.</p>
+<h2>Links to other sites</h2><p>Guides link to outside sources and to our publisher, Exoticar Auto Group. Those sites have their own privacy policies.</p>
+<h2>Contact</h2><p>Questions about this policy: <a href="{D['contact']}">contact Exoticar Auto Group</a> or call {PHONE}.</p>
+<p><i>Last updated December 21, 2026.</i></p>
+</article></div>"""
+    write("privacy.html", page("privacy.html", title("Privacy policy"), f"How {SITE} handles your data: no sign-ups, no tracking forms, and nothing sold.", privacy, root=""))
     # calculator
     with open(os.path.join(SRC, "calculator.html"), encoding="utf-8") as f:
         calc = f.read()
@@ -244,7 +270,7 @@ def static_pages():
 
 def sitemap():
     newest = max(p["date"] for p in LIVE.values())
-    urls = [("", newest), ("guides/", newest), ("cars/", newest), ("tools/out-the-door-calculator.html", None), ("about.html", None)]
+    urls = [("", newest), ("guides/", newest), ("cars/", newest), ("tools/out-the-door-calculator.html", None), ("about.html", None), ("privacy.html", None)]
     urls += [(f"{p['section']}/{p['slug']}.html", p["date"]) for p in LIVE.values()]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in urls:

@@ -22,9 +22,15 @@ D = {
     "contact": DEALER + "/contact-Exoticar-Auto-Group",
     "directions": DEALER + "/driving-directions-to-Exoticar-Auto-Group",
 }
-ADDRESS = "82-80 8 Essex St., Paterson, NJ 07501"
+ADDRESS = "82-88 Essex St., Paterson, NJ 07501"
 PHONE = "(718) 790-7476"
 PHONE_TEL = "+17187907476"
+
+# Search engine verification codes: paste the content="..." value from
+# Google Search Console / Bing Webmaster Tools here.
+VERIFY = {"google-site-verification": "", "msvalidate.01": ""}
+# IndexNow key (Bing and others). build.py writes <key>.txt at the site root.
+INDEXNOW_KEY = "474d0a851d5e08f4b5d1a61317cf385d"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -37,9 +43,11 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def page(path, title, desc, body, *, root, jsonld=None, og_type="website", wide=False):
+def page(path, title, desc, body, *, root, jsonld=None, og_type="website", wide=False, image=None):
     """path: output path relative to site root, root: '../' prefix to reach site root."""
     url = BASE + (path[:-10] if path.endswith("index.html") else path)
+    image = image or BASE + "assets/share.png"
+    verify = "".join(f'<meta name="{n}" content="{esc(v)}">\n' for n, v in VERIFY.items() if v)
     nav = "".join(f'<a href="{root}{h}">{esc(t)}</a>' for t, h in NAV)
     ld = ""
     if jsonld:
@@ -58,7 +66,10 @@ def page(path, title, desc, body, *, root, jsonld=None, og_type="website", wide=
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{SITE}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{image}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+{verify}
 <link rel="alternate" type="application/rss+xml" title="{SITE}" href="{root}feed.xml">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {FONTS}
@@ -105,14 +116,14 @@ def footer(root):
     </div>
     <div>
       <h2>Shop used cars in Paterson</h2>
-      <a href="{D['inv']}">Exoticar Auto Group inventory</a>
-      <a href="{D['u10']}">Used cars under $10,000</a>
-      <a href="{D['finance']}">Apply for financing</a>
-      <a href="{D['warranty']}">Used car warranties</a>
+      <a href="{D['inv']}" rel="nofollow">Exoticar Auto Group inventory</a>
+      <a href="{D['u10']}" rel="nofollow">Used cars under $10,000</a>
+      <a href="{D['finance']}" rel="nofollow">Apply for financing</a>
+      <a href="{D['warranty']}" rel="nofollow">Used car warranties</a>
       <p class="addr">{ADDRESS}<br>{PHONE}</p>
     </div>
   </div>
-  <div class="wrap legal">Information is general and can change. Always confirm fees, laws and vehicle history before you buy.</div>
+  <div class="wrap legal">Information is general and can change. Always confirm fees, laws and vehicle history before you buy. <a href="{root}privacy.html">Privacy policy</a></div>
 </footer>"""
 
 
