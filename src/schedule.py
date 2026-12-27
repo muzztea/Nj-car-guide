@@ -48,6 +48,9 @@ QUEUE = [
     "suzuki-sx4-2007-2013",
     "nj-car-insurance-requirements",
     "pontiac-solstice-2006-2009",
+    "ftc-buyers-guide-window-sticker",
+    "toyota-rav4-2013-2018",
+    "salvage-rebuilt-title-cars-nj",
 ]
 TARGET_TOTAL = 150
 FIRST_SLOT = dt.date(2026, 12, 21)

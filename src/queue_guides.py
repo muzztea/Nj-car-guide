@@ -434,4 +434,91 @@ G(slug="nj-car-insurance-requirements", title="New Jersey car insurance requirem
 """,
   dealer=("Buying your next car?", "Exoticar Auto Group in Paterson can walk you through financing, warranty and paperwork so you drive away covered.", [("Apply for financing", "finance"), ("Browse inventory", "inv")]),
   related=["gap-insurance-explained", "after-you-buy-registration-temp-tags-nj", "how-much-car-can-i-afford"]),
+
+G(slug="ftc-buyers-guide-window-sticker", title="The Buyers Guide sticker: what it says before you buy used",
+  short="The Buyers Guide window sticker", icon="tag", bg="#0f6b5c", mins=5,
+  desc="How to read the FTC Buyers Guide on a used car at a dealer: as is vs. warranty, the percentage the dealer pays, service contracts, and what it means in New Jersey.",
+  lede="That form in the window of a used car is not an ad. It tells you who pays if something breaks, and it becomes part of your contract.",
+  body="""
+<h2>What the Buyers Guide is</h2>
+<p>The Federal Trade Commission's Used Car Rule applies to dealers who sell more than five used vehicles in a 12-month period. They must post a Buyers Guide on each used car before it is displayed for sale or shown to a customer. It has to be in plain view with both sides visible, for example hung from the mirror or attached to a side window. A form tucked in the glove box does not count.</p>
+<p>Private sellers do not have to provide one, which is one of the differences covered in <a href="../guides/private-seller-vs-dealer-nj.html">private seller vs. dealer</a>.</p>
+<h2>Start with the warranty boxes</h2>
+<p>The most important part of the form is which box is checked.</p>
+<ul>
+<li><b>As Is - No Dealer Warranty.</b> The dealer is not promising to pay for any repairs after the sale. If the transmission fails next week, the bill is yours unless another warranty, service contract or law covers it.</li>
+<li><b>Implied Warranties Only.</b> Used in states that limit as-is sales. The dealer makes no specific written promises, but basic unwritten protections still apply, such as the promise that a car will do what a car is supposed to do.</li>
+<li><b>Warranty.</b> The dealer is offering a written warranty. The form should tell you whether it is full or limited, what share of parts and labor the dealer pays, which systems are covered, and for how long.</li>
+</ul>
+<p>Read the percentages closely. If a limited warranty pays 50 percent of parts and labor, a covered $1,200 repair would still cost you $600. Ask whether there is also a deductible and where the repair has to be done.</p>
+<h2>How this fits with New Jersey law</h2>
+<p>New Jersey's Used Car Lemon Law requires dealers to give a minimum written warranty on many used cars. Broadly, it covers cars sold by a dealer for more than $3,000 that are seven model years old or newer, have 100,000 miles or less and have not been declared a total loss. If a car you are looking at seems to meet those tests but the as-is box is checked, ask the dealer to explain why before you go further. Older, cheaper or higher-mileage cars often fall outside the law, so an as-is sale is common for them. Our <a href="../guides/nj-used-car-lemon-law.html">NJ used car lemon law guide</a> has the full rules and warranty lengths.</p>
+<h2>Service contracts are separate</h2>
+<p>The form also has a box showing whether a service contract is available. A service contract, often called an extended warranty, costs extra and is not the same as a dealer warranty. There is one useful detail to know: according to the FTC, if you buy a service contract from the dealer within 90 days of buying the car, the dealer cannot eliminate implied warranties on the systems that contract covers.</p>
+<h2>Turn the form over</h2>
+<p>The Buyers Guide lists the major systems of a car and some of the serious problems that can occur in each. Use it as a reminder of what your mechanic should look at. It also gives the dealership's name and address and tells you whom to contact with a complaint after the sale.</p>
+<h2>Get promises in writing</h2>
+<p>If a salesperson says the dealer will replace the tires or fix the air conditioning, ask for it to be written on the Buyers Guide. The FTC warns that spoken promises are hard to enforce. The sales contract must state that the information on the window form is part of the contract and overrides anything in the contract that conflicts with it, so what is written there matters.</p>
+<h2>A five-step check before you sign</h2>
+<ol>
+<li>Find the Buyers Guide on the car and take a photo of both sides.</li>
+<li>Check which warranty box is marked, and read the coverage, percentage and length.</li>
+<li>Ask for an independent inspection. The FTC recommends one even when you have a history report. Bring our <a href="../guides/used-car-inspection-checklist.html">inspection checklist</a> along.</li>
+<li>If you negotiated any change in coverage, make sure the final form shows it.</li>
+<li>Take the original or a copy home. The dealer must give you one, and it must reflect the final terms.</li>
+</ol>
+<p>If the sale is conducted in Spanish, the dealer must post the Buyers Guide in Spanish, so ask for that version if you need it.</p>
+{dealer}
+<p class="note">This is general information, not legal advice. See the FTC's used car pages at consumer.ftc.gov and the NJ Division of Consumer Affairs for current rules.</p>
+""",
+  dealer=("Ask us what is covered", "At Exoticar Auto Group in Paterson, you can ask what warranty or service contract options go with any car you are considering.", [("Warranty options", "warranty"), ("Browse inventory", "inv")]),
+  related=["nj-used-car-lemon-law", "extended-warranty-used-car-worth-it", "private-seller-vs-dealer-nj"]),
+
+G(slug="salvage-rebuilt-title-cars-nj", title="Salvage and rebuilt title cars in New Jersey: worth it?",
+  short="Salvage and rebuilt titles in NJ", icon="receipt", bg="#7a3e9d", mins=6,
+  desc="What a salvage title means in New Jersey, the MVC inspection a repaired car must pass, the $200 fee, and the insurance, loan and resale risks to weigh first.",
+  lede="A branded title can make a nice car look like a steal. Sometimes it is. Here is how the process works in New Jersey and what to check before you take the risk.",
+  body="""
+<h2>What makes a car salvage</h2>
+<p>The NJ Motor Vehicle Commission (MVC) describes a salvage vehicle as one that has been wrecked, destroyed or damaged so badly that the insurance company considers it uneconomical to repair. State rules also treat a car reported stolen as a salvage vehicle, even though some stolen cars come back with little damage. The title usually shows the word "salvage" across it.</p>
+<p>The label is about money as much as damage. An older car with a low value can be totaled by a repair that would be routine on a newer one. That is why two salvage cars can be in very different condition, and why the reason behind the title matters.</p>
+<h2>Salvage is not the same as rebuilt</h2>
+<ul>
+<li><b>Salvage title:</b> the car has not completed the state's process for returning to the road. In New Jersey it cannot get a normal registration in this condition. The rules allow a temporary registration so it can get to its inspection.</li>
+<li><b>Repaired and inspected:</b> people usually call this a rebuilt title. After a damaged salvage car is repaired and passes the state's salvage inspection, New Jersey can issue a certificate of ownership that can be used to register it, but that document still carries a salvage designation.</li>
+</ul>
+<p>In other words, repairs do not wipe the history clean. Be wary of anyone who says the brand will simply go away.</p>
+<h2>What New Jersey requires after repairs</h2>
+<p>According to the MVC's current salvage inspection form, the owner needs:</p>
+<ul>
+<li>A New Jersey salvage title</li>
+<li>Color photos of the car before and after repairs</li>
+<li>Bills of sale for major replacement parts, including the VIN of the donor car for used parts where it is available</li>
+<li>A $200 inspection fee for a car, which is non-refundable</li>
+</ul>
+<p>The paperwork is emailed to an inspection site and approved before an appointment is made. The form lists sites in Secaucus, Eatontown and Winslow. Secaucus is the closest of the three to Paterson. Fees and steps can change, so check the MVC's salvage page first.</p>
+<p>One point surprises many buyers: state rules describe this inspection as a check of the vehicle's identification number and the origin of its major parts. It helps catch stolen cars and stolen parts. Do not treat it as proof that the repairs were done well.</p>
+<h2>The hidden costs</h2>
+<ul>
+<li><b>Insurance.</b> Some companies will not write collision or comprehensive coverage on a branded title, or may pay less after a loss. Call with the VIN and get an answer before you buy.</li>
+<li><b>Financing.</b> Many lenders avoid branded titles. If you need a loan, ask first.</li>
+<li><b>Resale.</b> The brand that lowers your price will also lower the next buyer's offer.</li>
+<li><b>Legal protection.</b> New Jersey's <a href="../guides/nj-used-car-lemon-law.html">Used Car Lemon Law</a> does not cover a car that has been declared a total loss.</li>
+</ul>
+<h2>If you are still interested</h2>
+<ol>
+<li><b>See the actual title,</b> not a photo or a promise that it is on the way. The name on it should match the seller's ID.</li>
+<li><b>Find out why it was branded.</b> Theft, a collision and a flood carry very different risks. Flood damage can keep causing electrical trouble for years, so read <a href="../guides/how-to-spot-a-flood-damaged-car.html">how to spot a flood-damaged car</a>.</li>
+<li><b>Ask for the paper trail:</b> the before photos, parts receipts, repair invoices and any insurance estimate. A careful rebuilder should have them, because the state asks for much of the same.</li>
+<li><b>Run a history report</b> and compare it with the seller's story. Watch for a brand from another state that is missing from the current title.</li>
+<li><b>Pay for an independent inspection</b> on a lift, ideally at a body shop. Ask about frame straightness, weld quality, airbags and warning lights.</li>
+<li><b>Get insurance and loan answers in writing</b> before you hand over a deposit.</li>
+</ol>
+<h2>So, is it worth it?</h2>
+<p>For most people buying one car to get to work, no. A clean-title car that is a little older or has more miles is usually easier to insure, finance and sell. A repaired salvage car can make sense for a cash buyer who knows cars, has full repair records and plans to keep it for a long time. If the seller cannot explain the damage or show you receipts, walk away.</p>
+{dealer}
+<p class="note">General information, not legal advice. Confirm current requirements at nj.gov/mvc or with the MVC's Special Title Unit.</p>
+""",
+  dealer=("Compare your options first", "Before taking a chance on a branded title, see what affordable used cars Exoticar Auto Group has in Paterson. Ask to see the history of any car you like.", [("Cars under $10,000", "u10"), ("Find a car for me", "finder")]),
+  related=["how-to-read-a-vehicle-history-report", "how-to-spot-a-flood-damaged-car", "nj-used-car-lemon-law"]),
 ]

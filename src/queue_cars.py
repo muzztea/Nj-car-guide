@@ -240,4 +240,46 @@ C(slug="pontiac-solstice-2006-2009", title="Used Pontiac Solstice review: an aff
 """,
   dealer=("Fun cars on a budget", "Exoticar Auto Group in Paterson stocks a changing mix of affordable used cars, from commuters to weekend cars.", [("Browse inventory", "inv"), ("Find a car for me", "finder")]),
   related=["honda-civic-2012-2015", "how-to-read-a-vehicle-history-report", "used-car-inspection-checklist"]),
+
+C(slug="toyota-rav4-2013-2018", title="Used Toyota RAV4 2013 to 2018 review: what to check",
+  short="Toyota RAV4 2013 to 2018", kind="suv", bg="#334155", mins=6,
+  desc="A used Toyota RAV4 buyer's guide for 2013 to 2018: gas vs. hybrid, AWD, which years have standard safety tech, the battery recall and what to inspect in NJ.",
+  lede="The fourth-generation RAV4 is roomy, simple and easy to live with. The trick is choosing the right year and making sure one important recall has been handled.",
+  specs=[("Years", "2013 to 2018"), ("Body", "5-seat compact SUV"), ("Engines", "2.5L 4-cyl (176 hp); hybrid from 2016 (194 hp combined)"), ("Transmission", "6-speed automatic (gas)"), ("Drive", "FWD or AWD; AWD standard on hybrid"), ("Cargo", "38.4 cu. ft. behind rear seats, 73.4 folded (gas)")],
+  good=["Large, square cargo area", "Straightforward gas engine and 6-speed automatic", "Hybrid rated at 32 mpg combined", "Standard driver-assist features from 2017"],
+  bad=["Gas engine is adequate, not quick", "Road noise at highway speed", "Popular, so bargains are harder to find"],
+  body="""
+<h2>What changed for this generation</h2>
+<p>Toyota redesigned the RAV4 for 2013. The old side-opening rear door gave way to a normal liftgate, the optional V6 was dropped, and a six-speed automatic replaced the four-speed. Every gas model uses a 2.5-liter four-cylinder rated at 176 horsepower. It is not exciting, but it is enough for school runs, Route 80 and a week's groceries.</p>
+<h2>Which years to look for</h2>
+<ul>
+<li><b>2013 to 2015:</b> usually the most affordable. The main grades at launch were LE, XLE and Limited. Active safety features are limited, so do not assume a car has blind spot monitoring.</li>
+<li><b>2016:</b> updated styling and the first RAV4 Hybrid.</li>
+<li><b>2017 and 2018:</b> Toyota Safety Sense P became standard on every grade. It includes a pre-collision system with pedestrian detection, lane departure alert with steering assist, automatic high beams and radar cruise control. If your budget reaches these years, they are the ones to favor for a family.</li>
+</ul>
+<h2>Gas or hybrid?</h2>
+<p>For 2018, Toyota listed EPA ratings of 26 mpg combined for the front-wheel-drive LE and XLE, 25 for the same grades with AWD, and 32 for the hybrid. The hybrid's advantage is largest in stop-and-go traffic, where it is rated at 34 mpg city compared with 22 or 23 for gas models. It gives up a little cargo space, at 35.6 cubic feet behind the rear seats.</p>
+<p>If most of your driving is around Paterson, Clifton and Passaic, the hybrid makes sense when the price gap is modest. For mostly highway miles, the gas car may be the better value. Read <a href="../guides/buying-a-used-hybrid.html">buying a used hybrid</a> before choosing one, especially the part about battery health.</p>
+<h2>All-wheel drive in a New Jersey winter</h2>
+<p>Plenty of used RAV4s are front-wheel drive, so check rather than assume. Gas AWD models run mainly on the front wheels and can send up to half the power to the rear. A lock button holds a 50/50 split at low speed, which helps when you are pulling out of an unplowed street. Hybrids use an electric motor to drive the rear wheels. In every case, good tires matter more than the badge on the back.</p>
+<h2>Check this recall first</h2>
+<p>Toyota recalled about 1.85 million RAV4s from 2013 to 2018 under NHTSA campaign 23V-734. Some replacement 12-volt batteries have a smaller top than the original type. If one was not secured correctly, it can shift and touch the metal hold-down bracket, causing a short circuit and possibly a fire.</p>
+<p>Enter the VIN at nhtsa.gov/recalls to see whether the recall is still open. Recall repairs are done by a Toyota dealer at no charge. While you are under the hood, confirm that the battery sits firmly and does not move. Certain 2014 and 2015 cars were also recalled for a power steering fault, and the same VIN search will show that.</p>
+<h2>What to inspect</h2>
+<ul>
+<li><b>Battery and hold-down,</b> as described above.</li>
+<li><b>Rust underneath.</b> Look at the subframes, brake lines and exhaust on any car that has seen many salted winters.</li>
+<li><b>AWD parts.</b> Listen for humming or clunking from the rear, and look for fluid leaks around the rear differential.</li>
+<li><b>Transmission.</b> It should shift smoothly both cold and fully warmed up.</li>
+<li><b>Tires.</b> All four should match and be evenly worn, particularly with AWD.</li>
+<li><b>Suspension and wheel noise.</b> Drive over rough pavement and at highway speed with the radio off.</li>
+<li><b>Cargo floor.</b> Lift it and check around the spare tire for water or signs of crash repair.</li>
+</ul>
+<p>Our <a href="../guides/used-car-inspection-checklist.html">used car inspection checklist</a> covers the rest.</p>
+<h2>RAV4 or CR-V?</h2>
+<p>The closest rival is the <a href="../cars/honda-cr-v-2012-2016.html">Honda CR-V</a>, and it is a close call. Drive both. Buy the one with better service records, a cleaner underside and a completed recall list, even if it is not the badge you first had in mind.</p>
+{dealer}
+""",
+  dealer=("Looking for a small SUV?", "Tell Exoticar Auto Group in Paterson what you want and your budget, and we can help you find it. Financing is available for all credit types.", [("Find a car for me", "finder"), ("Cars under $15,000", "u15")]),
+  related=["honda-cr-v-2012-2016", "buying-a-used-hybrid", "winter-car-care-new-jersey"]),
 ]
