@@ -28,7 +28,7 @@ PHONE_TEL = "+17187907476"
 
 # Search engine verification codes: paste the content="..." value from
 # Google Search Console / Bing Webmaster Tools here.
-VERIFY = {"google-site-verification": "", "msvalidate.01": ""}
+VERIFY = {"google-site-verification": "r5IhX8IM039M1JUj3HW8GjIXCmtw4bLgesf2Vc6KVtk", "msvalidate.01": ""}
 # IndexNow key (Bing and others). build.py writes <key>.txt at the site root.
 INDEXNOW_KEY = "474d0a851d5e08f4b5d1a61317cf385d"
 
